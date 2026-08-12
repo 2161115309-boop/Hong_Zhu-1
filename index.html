@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>润滑油企业管理系统 - 功能说明书</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        h1 {
+            color: #165DFF;
+            font-size: 28px;
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #165DFF;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #165DFF;
+            font-size: 22px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-left: 12px;
+            border-left: 4px solid #165DFF;
+        }
+        h3 {
+            color: #1d2129;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        h4 {
+            color: #4e5969;
+            font-size: 16px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 12px;
+            color: #4e5969;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        th {
+            background: #165DFF;
+            color: #fff;
+            padding: 12px;
+            text-align: left;
+            font-weight: 500;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e6eb;
+        }
+        tr:nth-child(even) {
+            background: #f7f8fa;
+        }
+        tr:hover {
+            background: #e8f3ff;
+        }
+        .module-tree {
+            background: #f7f8fa;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: "Consolas", "Monaco", monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #4e5969;
+            overflow-x: auto;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .badge-blue {
+            background: #e8f3ff;
+            color: #165DFF;
+        }
+        .badge-green {
+            background: #e8ffea;
+            color: #00b42a;
+        }
+        .badge-red {
+            background: #ffece8;
+            color: #f53f3f;
+        }
+        .badge-yellow {
+            background: #fff7e8;
+            color: #ff7d00;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 8px 0 8px 24px;
+            position: relative;
+            color: #4e5969;
+        }
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00b42a;
+            font-weight: bold;
+        }
+        .toc {
+            background: #f7f8fa;
+            padding: 20px 30px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #165DFF;
+        }
+        .toc ol {
+            padding-left: 20px;
+        }
+        .toc li {
+            padding: 4px 0;
+        }
+        .toc a {
+            color: #4e5969;
+            text-decoration: none;
+        }
+        .toc a:hover {
+            color: #165DFF;
+        }
+        .highlight-box {
+            background: #e8f3ff;
+            border-left: 4px solid #165DFF;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e6eb;
+            text-align: center;
+            color: #86909c;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>润滑油企业管理系统功能说明书</h1>
+        
+        <div class="toc">
+            <h3>📑 目录</h3>
+            <ol>
+                <li><a href="#section1">系统概述</a></li>
+                <li><a href="#section2">工作台模块</a></li>
+                <li><a href="#section3">资料模块</a></li>
+                <li><a href="#section4">采购模块</a></li>
+                <li><a href="#section5">销售模块</a></li>
+                <li><a href="#section6">库存模块</a></li>
+                <li><a href="#section7">财务模块</a></li>
+                <li><a href="#section8">报表统计模块</a></li>
+                <li><a href="#section9">审批中心</a></li>
+                <li><a href="#section10">系统设置</a></li>
+                <li><a href="#section11">通用功能说明</a></li>
+            </ol>
+        </div>
+
+        <h2 id="section1">一、系统概述</h2>
+        
+        <h3>1.1 系统简介</h3>
+        <p>本系统是专为润滑油行业中小企业设计的一体化企业管理系统，涵盖采购、库存、销售、财务、客户、供应商等核心业务流程，实现业财一体化管理。</p>
+        
+        <h3>1.2 系统模块总览</h3>
+        <p>系统共包含 <span class="badge badge-blue">9大模块</span>，功能菜单结构如下：</p>
+        
+        <div class="module-tree">
+润滑油企业管理系统
+├── 1. 工作台
+│   └── 数据看板
+├── 2. 资料
+│   ├── 产品管理
+│   ├── 客户管理
+│   ├── 供应商管理
+│   ├── 仓库管理
+│   └── 员工管理
+├── 3. 采购
+│   ├── 采购订单
+│   ├── 采购退货
+│   ├── 采购换货
+│   ├── 采购计划
+│   ├── 供应商价格本
+│   ├── 采购费用管理
+│   └── 采购统计
+├── 4. 销售
+│   ├── 销售订单
+│   ├── 销售报价单
+│   ├── 销售退货
+│   ├── 销售换货
+│   ├── 销售计划
+│   ├── 客户价格本
+│   ├── 销售费用管理
+│   └── 销售统计
+├── 5. 库存
+│   ├── 库存查询
+│   ├── 库存调拨
+│   ├── 组装拆卸
+│   ├── 库存盘点
+│   ├── 报损报溢
+│   ├── 其他出入库
+│   ├── 批次管理
+│   ├── 库存预警
+│   └── 出入库记录
+├── 6. 财务
+│   ├── 应收账款
+│   ├── 应付账款
+│   ├── 往来对账
+│   ├── 费用管理
+│   ├── 收支账户
+│   ├── 会计凭证
+│   ├── 固定资产
+│   ├── 提成管理
+│   ├── 目标管理
+│   ├── 利润报表
+│   ├── 资产负债表
+│   ├── 老板表
+│   └── 月结存
+├── 7. 报表统计
+│   ├── 经营报告
+│   ├── 商品进销存统计
+│   ├── 销售毛利分析
+│   ├── 销售波动分析
+│   ├── 畅销滞销分析
+│   ├── 库存积压统计
+│   └── 经手人业绩统计
+├── 8. 审批中心
+└── 9. 系统设置
+    ├── 个人信息
+    ├── 角色权限
+    ├── 价格策略
+    ├── 系统配置
+    └── 操作日志
+        </div>
+
+        <h2 id="section2">二、工作台模块</h2>
+        
+        <h3>2.1 数据看板（老板视角）</h3>
+        <p><strong>功能说明：</strong>管理层一站式数据看板，核心指标一目了然。</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>功能区域</th>
+                    <th>操作按钮/功能</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>核心KPI卡片</td>
+                    <td>6大指标卡片</td>
+                    <td>本月销售额+目标完成率、本月净利润+净利率、年度目标完成进度、本月采购额、应收账款总额+逾期金额、库存总金额+库存周转天数</td>
+                </tr>
+                <tr>
+                    <td>图表区域</td>
+                    <td>5类图表</td>
+                    <td>销售趋势图（近12个月）、利润趋势图、产品销售TOP10、客户销售TOP10、采销退对比图</td>
+                </tr>
+                <tr>
+                    <td>预警区域</td>
+                    <td>5类预警</td>
+                    <td>库存预警（不足/临期/过期/积压）、应收逾期预警、采购到货提醒、客户信用预警、待审批事项</td>
+                </tr>
+                <tr>
+                    <td>待办事项</td>
+                    <td>4类待办</td>
+                    <td>待审批订单、待发货订单、待收款提醒、临期产品提醒</td>
+                </tr>
+                <tr>
+                    <td>快捷入口</td>
+                    <td>常用功能快捷卡片</td>
+                    <td>快速跳转到常用功能页面</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 id="section3">三、资料模块</h2>
+        
+        <h3>3.1 产品管理</h3>
+        <p><strong>功能说明：</strong>管理所有产品档案信息，支持多仓库库存展示。</p>
+        
+        <h4>产品字段</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>字段名</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>产品编码</td><td>唯一标识，支持扫码</td></tr>
+                <tr><td>产品名称</td><td>如"全合成发动机油"</td></tr>
+                <tr><td>产品型号</td><td>产品具体型号编码</td></tr>
+                <tr><td>规格型号</td><td>如"5W-40 SP"</td></tr>
+                <tr><td>产品类别</td><td>车用润滑油/工业润滑油/润滑脂/防冻液等</td></tr>
+                <tr><td>基础油类型</td><td>全合成/半合成/矿物油</td></tr>
+                <tr><td>质量等级</td><td>API SP/SN/SM等</td></tr>
+                <tr><td>包装规格</td><td>1L/4L/18L/200L等</td></tr>
+                <tr><td>价格等级</td><td>零售价/批发价/VIP价/协议价</td></tr>
+                <tr><td>单价</td><td>标准售价</td></tr>
+                <tr><td>成本价</td><td>用于利润核算</td></tr>
+                <tr><td>保质期</td><td>月数</td></tr>
+                <tr><td>BOM配方</td><td>组装拆卸配方</td></tr>
+                <tr><td>安全库存</td><td>按仓库设置</td></tr>
+                <tr><td>状态</td><td>上架/下架</td></tr>
+            </tbody>
+        </table>
+        
+        <h4>操作按钮/功能</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>操作按钮</th>
+                    <th>功能说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>🔍 搜索</td><td>按产品编码、名称、型号、类别等关键词搜索</td></tr>
+                <tr><td>🔽 筛选</td><td>按产品类别、基础油类型、状态等筛选</td></tr>
+                <tr><td>➕ 新增产品</td><td>打开新增产品表单弹窗，填写产品信息</td></tr>
+                <tr><td>📥 导入</td><td>CSV格式批量导入产品数据（下载模板→填写→上传→校验→确认导入）</td></tr>
+                <tr><td>📤 导出</td><td>导出当前筛选条件下的产品列表为CSV文件</td></tr>
+                <tr><td>👁 详情</td><td>查看产品详细信息，含分仓库库存信息卡</td></tr>
+                <tr><td>✏️ 编辑</td><td>修改产品信息</td></tr>
+                <tr><td>🗑 删除</td><td>删除产品（有库存时提示）</td></tr>
+                <tr><td>分页控件</td><td>上一页/下一页/跳转指定页/每页条数设置</td></tr>
+            </tbody>
+        </table>
+
+        <div class="highlight-box">
+            <strong>📥 导入功能详细说明：</strong>
+            <ol>
+                <li>点击"导入"按钮打开导入弹窗</li>
+                <li>下载导入模板（CSV格式）</li>
+                <li>按模板填写产品数据</li>
+                <li>上传CSV文件</li>
+                <li>系统自动校验（必填项检查、格式校验、重复数据检查）</li>
+                <li>预览导入数据</li>
+                <li>确认导入</li>
+                <li>显示导入结果（成功X条/失败X条/失败原因）</li>
+                <li>可导出错误报告</li>
+            </ol>
+        </div>
+
+        <h3>3.2 客户管理</h3>
+        <p><strong>功能说明：</strong>管理客户档案、信用额度、价格等级等信息。</p>
+        
+        <h4>操作按钮/功能</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>操作按钮</th>
+                    <th>功能说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>🔍 搜索</td><td>按客户编号、名称、联系人、电话搜索</td></tr>
+                <tr><td>🔽 筛选</td><td>按客户类型、合作等级、地区筛选</td></tr>
+                <tr><td>➕ 新增客户</td><td>打开新增客户表单弹窗</td></tr>
+                <tr><td>📥 导入</td><td>CSV格式批量导入客户数据</td></tr>
+                <tr><td>📤 导出</td><td>导出客户列表为CSV文件</td></tr>
+                <tr><td>👁 详情</td><td>查看客户详细信息，含采购历史、对账入口</td></tr>
+                <tr><td>✏️ 编辑</td><td>修改客户信息</td></tr>
+                <tr><td>🗑 删除</td><td>删除客户</td></tr>
+                <tr><td>💳 信用管理</td><td>查看客户信用额度使用情况</td></tr>
+                <tr><td>📊 对账</td><td>跳转到往来对账页面</td></tr>
+            </tbody>
+        </table>
+
+        <h3>3.3 供应商管理</h3>
+        <p><strong>功能说明：</strong>管理供应商档案、供应品类、价格等信息。</p>
+        
+        <h4>操作按钮/功能</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>操作按钮</th>
+                    <th>功能说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>🔍 搜索</td><td>按供应商名称、联系人、电话搜索</td></tr>
+                <tr><td>🔽 筛选</td><td>按供应品类、合作状态筛选</td></tr>
+                <tr><td>➕ 新增供应商</td><td>打开新增供应商表单弹窗</td></tr>
+                <tr><td>📥 导入</td><td>CSV格式批量导入供应商数据</td></tr>
+                <tr><td>📤 导出</td><td>导出供应商列表为CSV文件</td></tr>
+                <tr><td>👁 详情</td><td>查看供应商详细信息、采购记录、价格本</td></tr>
+                <tr><td>✏️ 编辑</td><td>修改供应商信息</td></tr>
+                <tr><td>🗑 删除</td><td>删除供应商</td></tr>
+                <tr><td>💰 价格本</td><td>查看供应商产品价格本</td></tr>
+            </tbody>
+        </table>
+
+        <h3>3.4 仓库管理</h3>
+        <p><strong>功能说明：</strong>管理多个仓库信息，支持卡片+表格双视图。</p>
+        
+        <p><strong>默认仓库：</strong>一号仓（总部中心仓）、二号仓（南区仓）、三号仓（北区仓）</p>
+        
+        <h4>操作按钮/功能</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>操作按钮</th>
+                    <th>功能说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>🔍 搜索</td><td>按仓库名称、编号搜索</td></tr>
+                <tr><td>🔲 卡片视图</td><td>以卡片形式展示仓库列表</td></tr>
+                <tr><td>📋 表格视图</td><td>以表格形式展示仓库列表</td></tr>
+                <tr><td>➕ 新增仓库</td><td>新增仓库信息</td></tr>
+                <tr><td>📥 导入</td><td>CSV格式批量导入仓库数据</td></tr>
+                <tr><td>📤 导出</td><td>导出仓库列表为CSV文件</td></tr>
+                <tr><td>👁 详情</td><td>查看仓库详细信息、库存概览</td></tr>
+                <tr><td>✏️ 编辑</td><td>修改仓库信息</td></tr>
+                <tr><td>🗑 删除</td><td>删除仓库（有库存时提示）</td></tr>
+            </tbody>
+        </table>
+
+        <h3>3.5 员工管理</h3>
+        <p><strong>功能说明：</strong>管理员工档案、部门组织架构、登录账号。</p>
+        
+        <h4>员工字段</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>字段名</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>工号</td><td>员工工号</td></tr>
+                <tr><td>姓名</td><td>员工姓名</td></tr>
+                <tr><td>部门</td><td>所属部门</td></tr>
+                <tr><td>职位</td><td>职位名称</td></tr>
+                <tr><td>登录账号</td><td>系统登录ID</td></tr>
+                <tr><td>角色</td><td>管理员/采购管理员/销售管理员/普通员工</td></tr>
+                <tr><td>账号状态</td><td>启用/禁用</td></tr>
+                <tr><td>联系电话</td><td>手机号码</td></tr>
+                <tr><td>邮箱</td><td>电子邮箱</td></tr>
+                <tr><td>入职日期</td><td>入职日期</td></tr>
+                <tr><td>状态</td><td>在职/离职</td></tr>
+            </tbody>
+        </table>
+        
+        <h4>角色权限区分</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>角色</th>
+                    <th>权限范围</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="badge badge-blue">管理员</span></td><td>全部模块权限</td></tr>
+                <tr><td><span class="badge badge-green">采购管理员</span></td><td>采购、库存、供应商、应付</td></tr>
+                <tr><td><span class="badge badge-yellow">销售管理员</span></td><td>销售、库存、客户、应收</td></tr>
+                <tr><td><span class="badge badge-red">普通员工</span></td><td>基础查询权限</td></tr>
+            </tbody>
+        </table>
+
+        <h2 id="section4">四、采购模块</h2>
+        
+        <h3>4.1 采购订单</h3>
+        <p><strong>功能说明：</strong>采购订单全生命周期管理。</p>
+        <p><strong>状态流转：</strong>待审核 → 已审核 → 部分入库 → 已完成</p>
+        
+        <h4>操作按钮/功能</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>操作按钮</th>
+                    <th>功能说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>🔍 搜索</td><td>按订单号、供应商名称搜索</td></tr>
+                <tr><td>🔽 筛选</td><td>按状态、日期范围、采购员筛选</td></tr>
+                <tr><td>➕ 新增采购单</td><td>打开新增采购订单弹窗，选择供应商、添加产品明细</td></tr>
+                <tr><td>📥 导入</td><td>CSV格式批量导入采购订单</td></tr>
+                <tr><td>📤 导出</td><td>导出采购订单列表为CSV文件</td></tr>
+                <tr><td>👁 详情</td><td>查看订单详情、产品明细、审批记录</td></tr>
+                <tr><td>✏️ 编辑</td><td>修改订单（仅待审核状态）</td></tr>
+                <tr><td>🗑 删除</td><td>删除订单（仅待审核状态）</td></tr>
+                <tr><td>✅ 审核</td><td>审核通过订单</td></tr>
+                <tr><td>❌ 驳回</td><td>驳回订单</td></tr>
+                <tr><td>📦 入库</td><td>生成采购入库单</td></tr>
+                <tr><td>📊 统计卡片</td><td>订单总数、待审核、采购总金额、本月采购额</td></tr>
+            </tbody>
+        </table>
+
+        <h3>4.2 采购退货</h3>
+        <p><strong>功能说明：</strong>供应商渠道退货管理，支持退货出库、退款处理、发票管理。</p>
+        
+        <h4>退货单据字段</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>字段名</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>退货单号</td><td>唯一单据编号</td></tr>
+                <tr><td>供应商</td><td>供应商名称</td></tr>
+                <tr><td>退货日期</td><td>退货日期</td></tr>
+                <tr><td>关联采购订单</td><td>关联原采购订单号</td></tr>
+                <tr><td>退货产品</td><td>退货产品明细</td></tr>
+                <tr><td>退货总金额</td><td>退货总金额</td></tr>
+                <tr><td>退货原因分类</td><td>质量问题/规格不符/临近保质期/包装破损/其他</td></tr>
+                <tr><td>发票状态</td><td><span class="badge badge-green">已开发票</span> / <span class="badge badge-red">未开发票（标红）</span></td></tr>
+                <tr><td>发票号码</td><td>已开发票时录入</td></tr>
+                <tr><td>开票日期</td><td>已开发票时录入</td></tr>
+                <tr><td>退款状态</td><td>未退款/部分退款/已退款</td></tr>
+                <tr><td>状态</td><td>待审核/已审核/已出库/已完成</td></tr>
+            </tbody>
+        </table>
+        
+        <h4>操作按钮/功能</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>操作按钮</th>
+                    <th>功能说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>🔍 搜索</td><td>按退货单号、供应商名称搜索</td></tr>
+                <tr><td>🔽 筛选</td><td>按状态、原因分类、日期范围筛选</td></tr>
+                <tr><td>➕ 新增退货单</td><td>打开新增退货单弹窗，选择供应商、关联采购订单、选择退货产品</td></tr>
+                <tr><td>📥 导入</td><td>CSV格式批量导入采购退货单</td></tr>
+                <tr><td>📤 导出</td><td>导出退货单列表为CSV文件</td></tr>
+                <tr><td>👁 详情</td><td>查看退货详情、产品明细、审批流程时间线、退款信息、发票信息</td></tr>
+                <tr><td>✏️ 编辑</td><td>修改退货单（仅待审核状态）</td></tr>
+                <tr><td>🗑 删除</td><td>删除退货单（仅待审核状态）</td></tr>
+                <tr><td>✅ 审核</td><td>审核通过退货单</td></tr>
+                <tr><td>❌ 驳回</td><td>驳回退货单</td></tr>
+                <tr><td>📦 出库确认</td><td>确认退货出库，自动扣减库存</td></tr>
+                <tr><td>💰 退款登记</td><td>登记退款信息</td></tr>
+                <tr><td>🧾 发票录入</td><td>录入发票号码、开票日期</td></tr>
+                <tr><td>📊 统计卡片</td><td>退货单总数、待审核、退货总金额、已退款金额</td></tr>
+            </tbody>
+        </table>
+
+        <h3>4.3 采购换货</h3>
+        <p><strong>功能说明：</strong>供应商换货管理，退回+换入同步处理。</p>
+
+        <h3>4.4 采购计划</h3>
+        <p><strong>功能说明：</strong>制定采购计划，跟踪完成情况。</p>
+
+        <h3>4.5 供应商价格本</h3>
+        <p><strong>功能说明：</strong>记录各供应商产品价格，支持价格对比。</p>
+
+        <h3>4.6 采购费用管理</h3>
+        <p><strong>功能说明：</strong>管理采购过程中的各项费用，支持费用分摊。</p>
+
+        <h3>4.7 采购统计</h3>
+        <p><strong>功能说明：</strong>采购数据多维度统计分析。</p>
+
+        <h2 id="section5">五、销售模块</h2>
+        
+        <h3>5.1 销售订单</h3>
+        <p><strong>功能说明：</strong>销售订单全生命周期管理。</p>
+        <p><strong>状态流转：</strong>待审核 → 已审核 → 待发货 → 已发货 → 已完成</p>
+
+        <h3>5.2 销售报价单</h3>
+        <p><strong>功能说明：</strong>销售报价管理，支持一键转订单。</p>
+
+        <h3>5.3 销售退货</h3>
+        <p><strong>功能说明：</strong>客户退货管理，支持退货入库、退款处理、发票管理。</p>
+        
+        <h4>操作按钮/功能</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>操作按钮</th>
+                    <th>功能说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>🔍 搜索</td><td>按退货单号、客户搜索</td></tr>
+                <tr><td>🔽 筛选</td><td>按状态、原因分类、日期筛选</td></tr>
+                <tr><td>➕ 新增退货单</td><td>新增销售退货单</td></tr>
+                <tr><td>📤 导出</td><td>导出退货单列表</td></tr>
+                <tr><td>👁 详情</td><td>查看退货详情、发票信息</td></tr>
+                <tr><td>✅ 审核</td><td>审核退货单</td></tr>
+                <tr><td>📦 入库确认</td><td>确认退货入库，自动增加库存</td></tr>
+                <tr><td>💰 退款登记</td><td>登记退款</td></tr>
+                <tr><td>🧾 发票录入</td><td>录入发票号码、开票日期</td></tr>
+                <tr><td>📊 退货原因统计</td><td>按原因分类统计退货</td></tr>
+            </tbody>
+        </table>
+
+        <h3>5.4 销售换货</h3>
+        <h3>5.5 销售计划</h3>
+        <h3>5.6 客户价格本</h3>
+        <h3>5.7 销售费用管理</h3>
+        <h3>5.8 销售统计</h3>
+
+        <h2 id="section6">六、库存模块</h2>
+        
+        <h3>6.1 库存查询</h3>
+        <p><strong>功能说明：</strong>多仓库库存查询，支持仓库切换、按周筛选、导出功能。</p>
+        
+        <h4>仓库切换标签页</h4>
+        <p>全部汇总 | 一号仓 | 二号仓 | 三号仓</p>
+        
+        <h4>按周时间段筛选</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>筛选选项</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>本周</td><td>本周一至今日</td></tr>
+                <tr><td>上周</td><td>上周一至上周日</td></tr>
+                <tr><td>最近2周</td><td>近14天</td></tr>
+                <tr><td>最近4周</td><td>近28天</td></tr>
+                <tr><td>自定义</td><td>自定义日期范围</td></tr>
+            </tbody>
+        </table>
+        
+        <h4>操作按钮/功能</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>操作按钮</th>
+                    <th>功能说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>🔍 搜索</td><td>按产品编码、名称、型号搜索</td></tr>
+                <tr><td>🔽 筛选</td><td>按产品类别、库存状态筛选</td></tr>
+                <tr><td>📅 时间段筛选</td><td>按周选择时间段（本周/上周/最近2周/最近4周/自定义）</td></tr>
+                <tr><td>🏷️ 仓库切换</td><td>切换查看不同仓库库存</td></tr>
+                <tr><td>📤 导出</td><td>导出库存明细为CSV文件（含期初、入库、出库、期末）</td></tr>
+                <tr><td>👁 详情</td><td>查看产品库存详情、批次信息</td></tr>
+                <tr><td>📊 库存成本</td><td>查看库存成本明细</td></tr>
+                <tr><td>📈 在途库存</td><td>查看在途库存数量</td></tr>
+            </tbody>
+        </table>
+        
+        <div class="highlight-box">
+            <strong>📤 导出字段说明：</strong>
+            产品编码、产品名称、产品型号、规格型号、期初库存、本期入库、本期出库、期末库存、仓库、单位、成本价、库存金额
+        </div>
+
+        <h3>6.2 库存调拨</h3>
+        <h3>6.3 组装拆卸（润滑油行业特色）</h3>
+        <h3>6.4 库存盘点</h3>
+        <h3>6.5 报损报溢</h3>
+        <h3>6.6 其他出入库</h3>
+        <h3>6.7 批次管理</h3>
+        <h3>6.8 库存预警</h3>
+        <h3>6.9 出入库记录</h3>
+
+        <h2 id="section7">七、财务模块</h2>
+        
+        <h3>7.1 应收账款</h3>
+        <p><strong>功能说明：</strong>应收账款管理，含预收款。支持新增应收单、新增收款单。</p>
+        
+        <h4>操作按钮/功能</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>操作按钮</th>
+                    <th>功能说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>🔍 搜索</td><td>按客户、单据号搜索</td></tr>
+                <tr><td>🔽 筛选</td><td>按状态（已收/未收/逾期）、日期筛选</td></tr>
+                <tr><td>➕ 新增应收单</td><td>手工录入应收单据</td></tr>
+                <tr><td>➕ 新增收款单</td><td>登记收款</td></tr>
+                <tr><td>➕ 预收款单</td><td>新增预收款单</td></tr>
+                <tr><td>📤 导出</td><td>导出应收款清单</td></tr>
+                <tr><td>👁 详情</td><td>查看应收详情、收款记录</td></tr>
+                <tr><td>🔄 预收冲应收</td><td>用预收款抵扣应收款</td></tr>
+                <tr><td>📊 账龄分析</td><td>账龄分段统计</td></tr>
+                <tr><td>⚠️ 逾期预警</td><td>超期应收款预警</td></tr>
+                <tr><td>📊 统计卡片</td><td>应收总额、已收金额、未收金额、逾期金额</td></tr>
+            </tbody>
+        </table>
+
+        <h3>7.2 应付账款</h3>
+        <p><strong>功能说明：</strong>应付账款管理，含预付款。支持新增应付单、新增付款单。</p>
+        
+        <h4>操作按钮/功能</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>操作按钮</th>
+                    <th>功能说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>🔍 搜索</td><td>按供应商、单据号搜索</td></tr>
+                <tr><td>🔽 筛选</td><td>按状态、日期筛选</td></tr>
+                <tr><td>➕ 新增应付单</td><td>手工录入应付单据</td></tr>
+                <tr><td>➕ 新增付款单</td><td>登记付款</td></tr>
+                <tr><td>➕ 预付款单</td><td>新增预付款单</td></tr>
+                <tr><td>📤 导出</td><td>导出应付款清单</td></tr>
+                <tr><td>👁 详情</td><td>查看应付详情、付款记录</td></tr>
+                <tr><td>🔄 预付冲应付</td><td>用预付款抵扣应付款</td></tr>
+                <tr><td>⏰ 到期提醒</td><td>到期应付款提醒</td></tr>
+                <tr><td>📊 统计卡片</td><td>应付总额、已付金额、未付金额、到期金额</td></tr>
+            </tbody>
+        </table>
+
+        <h3>7.3 往来对账</h3>
+        <h3>7.4 费用管理</h3>
+        <h3>7.5 收支账户</h3>
+        <h3>7.6 会计凭证</h3>
+        <h3>7.7 固定资产</h3>
+        <h3>7.8 提成管理</h3>
+        <h3>7.9 目标管理</h3>
+        <h3>7.10 利润报表</h3>
+        <h3>7.11 资产负债表</h3>
+        <h3>7.12 老板表（特色报表）</h3>
+        <h3>7.13 月结存</h3>
+
+        <h2 id="section8">八、报表统计模块</h2>
+        
+        <h3>8.1 经营报告</h3>
+        <h3>8.2 商品进销存统计</h3>
+        <h3>8.3 销售毛利分析</h3>
+        <h3>8.4 销售波动分析</h3>
+        <h3>8.5 畅销滞销分析</h3>
+        <h3>8.6 库存积压统计</h3>
+        <h3>8.7 经手人业绩统计</h3>
+
+        <h2 id="section9">九、审批中心</h2>
+        
+        <h3>9.1 统一审批工作台</h3>
+        <p><strong>功能说明：</strong>所有业务审批集中处理。</p>
+        
+        <h4>审批分类标签页</h4>
+        <p>待我审批 | 已通过 | 已驳回 | 我发起的</p>
+        
+        <h4>支持审批的业务类型</h4>
+        <ul class="feature-list">
+            <li>采购订单审批</li>
+            <li>销售订单审批（超额/超信用）</li>
+            <li>销售退货审批</li>
+            <li>采购退货审批</li>
+            <li>调拨单审批</li>
+            <li>报损报溢审批</li>
+            <li>费用单审批</li>
+            <li>其他单据审批</li>
+        </ul>
+
+        <h2 id="section10">十、系统设置</h2>
+        
+        <h3>10.1 个人信息</h3>
+        <h3>10.2 角色权限</h3>
+        <h3>10.3 价格策略</h3>
+        <h3>10.4 系统配置</h3>
+        <h3>10.5 操作日志</h3>
+
+        <h2 id="section11">十一、通用功能说明</h2>
+        
+        <h3>11.1 导入功能（全模块通用）</h3>
+        
+        <div class="highlight-box">
+            <strong>📥 导入流程：</strong>
+            <ol>
+                <li>点击"导入"按钮打开导入弹窗</li>
+                <li>下载导入模板（CSV格式）</li>
+                <li>按模板填写数据</li>
+                <li>上传CSV文件</li>
+                <li>系统自动校验（必填项检查、格式校验、重复数据检查）</li>
+                <li>预览导入数据</li>
+                <li>确认导入</li>
+                <li>显示导入结果（成功X条/失败X条/失败原因）</li>
+                <li>可导出错误报告</li>
+            </ol>
+        </div>
+        
+        <p><strong>支持导入的模块：</strong>产品管理、客户管理、供应商管理、仓库管理、员工管理、采购订单、销售订单、客户价格本、供应商价格本、库存盘点、固定资产</p>
+
+        <h3>11.2 导出功能（全模块通用）</h3>
+        <p><strong>导出功能说明：</strong></p>
+        <ul class="feature-list">
+            <li>支持导出当前筛选条件下的数据</li>
+            <li>文件名自动带日期，如"产品列表_20260807.csv"</li>
+            <li>CSV格式，可用Excel/WPS直接打开编辑</li>
+            <li>支持批量导出</li>
+        </ul>
+        
+        <p><strong>支持导出的模块：</strong>所有列表页面均支持CSV导出，所有报表均支持导出，操作日志支持导出</p>
+
+        <h3>11.3 通用交互组件</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>组件类型</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>搜索框</td><td>关键词搜索</td></tr>
+                <tr><td>筛选器</td><td>多条件筛选</td></tr>
+                <tr><td>新增按钮</td><td>新增数据</td></tr>
+                <tr><td>导入按钮</td><td>批量导入</td></tr>
+                <tr><td>导出按钮</td><td>批量导出</td></tr>
+                <tr><td>详情按钮</td><td>查看详情</td></tr>
+                <tr><td>编辑按钮</td><td>修改数据</td></tr>
+                <tr><td>删除按钮</td><td>删除数据（有确认弹窗）</td></tr>
+                <tr><td>审核按钮</td><td>审核通过/驳回</td></tr>
+                <tr><td>分页控件</td><td>上一页/下一页/跳转/每页条数</td></tr>
+                <tr><td>统计卡片</td><td>关键指标概览</td></tr>
+                <tr><td>详情弹窗</td><td>查看详细信息</td></tr>
+                <tr><td>表单弹窗</td><td>新增/编辑表单</td></tr>
+                <tr><td>确认弹窗</td><td>危险操作确认</td></tr>
+                <tr><td>Toast提示</td><td>操作结果反馈</td></tr>
+            </tbody>
+        </table>
+
+        <div class="footer">
+            <p>文档版本：V2.1 | 生成日期：2026年8月7日</p>
+            <p>适用对象：系统管理员、业务操作人员、实施人员</p>
+        </div>
+    </div>
+</body>
+</html>
